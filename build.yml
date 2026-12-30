@@ -1,0 +1,19 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet publish VNOptimizer.csproj -c Release -r win-x64 --self-contained -o publish
+      - run: |
+          choco install innosetup -y
+          $iscc = (Get-ChildItem "C:\Program Files*\Inno Setup*\ISCC.exe" | Select-Object -First 1).FullName
+          & $iscc installer.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: setup
+          path: output/*.exe

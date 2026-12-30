@@ -1,0 +1,39 @@
+<Window x:Class="VN.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VN GAMING PC OPTIMIZER" Width="980" Height="680" MinWidth="820" MinHeight="600" Background="#070B18">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Left" Width="200" Background="#101A30">
+      <TextBlock Text="VN GAMING" Foreground="#00D9FF" FontSize="24" FontWeight="Bold" Margin="14,18"/>
+      <Button Content="Startup Manager" Tag="ms-settings:startupapps" Click="Open"/>
+      <Button Content="Game Mode settings" Tag="ms-settings:gaming-gamemode" Click="Open"/>
+      <Button Content="Storage analyzer" Tag="ms-settings:storagesense" Click="Open"/>
+      <Button Content="Task Manager" Tag="taskmgr.exe" Click="Open"/>
+      <Button Content="Network test" Click="Ping"/>
+      <Button Content="Restore my settings" Click="Restore"/>
+    </StackPanel>
+    <Grid Margin="18">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <StackPanel>
+        <TextBlock Text="OPTIMIZE. BOOST. DOMINATE." Foreground="#00D9FF" FontSize="22" FontWeight="Bold"/>
+        <TextBlock x:Name="Stats" Foreground="White" FontSize="15" Margin="0,8"/>
+      </StackPanel>
+      <Border Grid.Row="1" Background="#101A30" BorderBrush="#008CFF" BorderThickness="1" CornerRadius="10" Padding="14">
+        <StackPanel>
+          <CheckBox x:Name="Temp" Content="Delete temporary files older than 1 day"/>
+          <CheckBox x:Name="Dns" Content="Flush DNS cache"/>
+          <CheckBox x:Name="Thumbs" Content="Clear thumbnail cache"/>
+          <CheckBox x:Name="Bin" Content="Empty Recycle Bin (asks first)"/>
+          <CheckBox x:Name="Power" Content="High performance power plan"/>
+          <CheckBox x:Name="Anim" Content="Turn off window animations"/>
+        </StackPanel>
+      </Border>
+      <StackPanel Grid.Row="2" Margin="0,10">
+        <UniformGrid Columns="3">
+          <Button Content="Gaming mode" Click="Gaming"/><Button Content="Performance mode" Click="Performance"/><Button Content="Normal mode" Click="Restore"/>
+        </UniformGrid>
+        <Button x:Name="BoostButton" Content="BOOST MY PC 🚀" FontSize="26" FontWeight="Bold" Height="64" Click="Boost"/>
+        <ProgressBar x:Name="Bar" Height="8" Foreground="#00D9FF" Background="#101A30"/>
+      </StackPanel>
+      <ListBox x:Name="Report" Grid.Row="3" Background="#101A30" Foreground="White" BorderBrush="#008CFF"/>
+    </Grid>
+  </DockPanel>
+</Window>
